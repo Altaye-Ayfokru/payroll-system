@@ -1,0 +1,35 @@
+-- ============================================================
+-- Migration 005: Payroll Table
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `payroll` (
+    `id`                  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `employee_id`         INT UNSIGNED  NOT NULL,
+    `pay_month`           CHAR(7)       NOT NULL COMMENT 'Format: YYYY-MM',
+    `basic_salary`        DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `house_allowance`     DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `transport_allowance` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `medical_allowance`   DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `overtime_pay`        DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `gross_salary`        DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `provident_fund`      DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `insurance`           DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `other_deductions`    DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `tax`                 DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `total_deductions`    DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `net_salary`          DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    `worked_days`         TINYINT       NOT NULL DEFAULT 0,
+    `total_days`          TINYINT       NOT NULL DEFAULT 0,
+    `overtime_hours`      DECIMAL(5,2)  NOT NULL DEFAULT 0.00,
+    `status`              ENUM('pending','approved','rejected','paid') NOT NULL DEFAULT 'pending',
+    `processed_by`        INT UNSIGNED  DEFAULT NULL,
+    `approved_by`         INT UNSIGNED  DEFAULT NULL,
+    `approved_at`         DATETIME      DEFAULT NULL,
+    `created_at`          DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT `fk_pay_emp`       FOREIGN KEY (`employee_id`)  REFERENCES `employees`(`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_pay_processor` FOREIGN KEY (`processed_by`) REFERENCES `users`(`id`) ON DELETE SET NULL,
+    CONSTRAINT `fk_pay_approver`  FOREIGN KEY (`approved_by`)  REFERENCES `users`(`id`) ON DELETE SET NULL,
+    UNIQUE KEY `uq_emp_month` (`employee_id`, `pay_month`),
+    INDEX `idx_pay_month`  (`pay_month`),
+    INDEX `idx_status`     (`status`),
+    INDEX `idx_emp_id`     (`employee_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

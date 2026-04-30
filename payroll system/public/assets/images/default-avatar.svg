@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+    <clipPath id="circle">
+      <circle cx="50" cy="50" r="50" />
+    </clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="url(#bg)" />
+  <g clip-path="url(#circle)" fill="#ffffff" opacity="0.92">
+    <!-- Head -->
+    <circle cx="50" cy="36" r="14" />
+    <!-- Body / shoulders -->
+    <ellipse cx="50" cy="80" rx="22" ry="18" />
+  </g>
+</svg>
